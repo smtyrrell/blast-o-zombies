@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blast-O-Zombies</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="Build your hero, grow your squad and blast endless waves of goofy zombies.">
+<meta name="theme-color" content="#24143f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Blast-O-Zombies"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" href="assets/titan-one.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="game" aria-label="The game"></canvas><canvas id="labels" aria-hidden="true"></canvas><div id="hurt"></div>
+
+<section id="title" class="screen" hidden>
+  <h1 aria-label="Blast-O-Zombies"><svg viewBox="0 0 640 330" aria-hidden="true"><defs><linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff07a"/><stop offset=".5" stop-color="#ffb21f"/><stop offset="1" stop-color="#ff5a2a"/></linearGradient><linearGradient id="slime" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2ff7a"/><stop offset=".55" stop-color="#a0ee32"/><stop offset="1" stop-color="#52b81c"/></linearGradient></defs>
+    <g stroke="#24143f" stroke-width="30" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-family="Titan One"><g transform="rotate(-4 320 150)"><text x="318" y="122" font-size="118" fill="url(#fire)">BLAST-O-</text></g><g transform="rotate(-4 320 230)"><g fill="#52b81c"><path d="M92 232v44a13 13 0 0 0 26 0v-44zM252 232v64a14 14 0 0 0 28 0v-64zM420 232v36a12 12 0 0 0 24 0v-36zM528 232v56a13 13 0 0 0 26 0v-56z"/></g><text x="322" y="250" font-size="140" fill="url(#slime)" textLength="590" lengthAdjust="spacingAndGlyphs">ZOMBIES</text></g></g></svg></h1>
+  <div class="bottom">
+    <p class="chips"><span class="chip" id="best"></span><span class="chip coin" data-coins></span></p>
+    <button class="btn go" id="play">Play</button>
+    <div class="row"><button class="btn blue" id="tobuild">My hero</button><button class="btn pink" id="toshop">Shop</button></div>
+    <div class="row small"><button class="btn mini" id="tohow">How to play</button><button class="btn mini" data-sound></button></div>
+  </div>
+</section>
+
+<section id="build" class="screen" hidden>
+  <header><button class="round" data-back aria-label="Back">‹</button><h2>My hero</h2><span class="chip coin" data-coins></span></header>
+  <div class="sheet"><nav id="buildtabs"></nav><div id="buildbody" class="body"></div></div>
+</section>
+
+<section id="shop" class="screen dim" hidden>
+  <header><button class="round" data-back aria-label="Back">‹</button><h2>Shop</h2><span class="chip coin" data-coins></span></header>
+  <div class="sheet tall"><nav id="shoptabs"></nav><div id="shopbody" class="body list"></div></div>
+</section>
+
+<section id="how" class="screen dim" hidden>
+  <header><button class="round" data-back aria-label="Back">‹</button><h2>How to play</h2><span></span></header>
+  <div class="sheet tall"><div class="body tips">
+    <div><img data-pic="move" alt=""><p><b>Drag to move</b>Slide your finger left and right. Your squad blasts all by itself.</p></div>
+    <div><img data-pic="gate" alt=""><p><b>Grow your squad</b>Blue gates add buddies. Red gates take them away, but if you blast a red gate enough, it turns blue!</p></div>
+    <div><img data-pic="crate" alt=""><p><b>Break the boxes</b>The number is how much blasting it needs. Get it to zero and the blaster on top is yours.</p></div>
+    <div><img data-pic="block" alt=""><p><b>Dodge the big stuff</b>Smash it for coins, or get out of the way before it bonks your squad.</p></div>
+    <div><img data-pic="boss" alt=""><p><b>Beat the boss</b>There's one every 5 waves. Move out of the red circles!</p></div>
+    <div><img data-pic="coin" alt=""><p><b>Get stronger</b>If you run out of hearts you go back to wave 1, but you keep all your coins and stuff.</p></div>
+  </div></div>
+</section>
+
+<section id="hud" hidden>
+  <div class="top"><div id="hearts" aria-label="Hearts"></div><div id="wave"></div><div class="right"><span class="chip coin" id="runcoins"></span><button class="round" id="pause" aria-label="Pause">II</button></div></div>
+  <div id="bossbar" hidden><b></b><i><u></u></i></div>
+  <div id="banner"></div><div id="hint" hidden><i></i>Drag to move!</div><div id="gadgets"></div>
+</section>
+
+<div id="card" class="screen dim center" hidden><div class="card"><h2></h2><p class="big"></p><p class="say"></p><div class="buttons"></div></div></div>
+<div id="oops" class="screen dim center" hidden><div class="card"><h2>Uh oh</h2><p class="say">This game needs 3D graphics, and this browser can't show them. Try another browser or phone.</p></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
