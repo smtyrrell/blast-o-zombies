@@ -82,7 +82,7 @@ function splat(g, z, how = 'splat') {
   if (z.dead) return; z.dead = true; g.kills++; say(g, how, { kind: z.kind, x: z.x, d: z.d, big: z.bite > 1 });
   if (z.bite > 1) pay(g, 6 * purse(g), z.x, z.d); else if (g.kills % 2 === 0) pay(g, purse(g), z.x, z.d);
 }
-function hitZombie(g, z, dmg, gun) { z.hp -= dmg; z.flash = 0.1; if (gun?.cold) z.cold = gun.cold; if (z.hp <= 0) splat(g, z); }
+function hitZombie(g, z, dmg, gun) { say(g, 'hit', { x: z.x, d: z.d, dmg }); z.hp -= dmg; z.flash = 0.1; if (gun?.cold) z.cold = gun.cold; if (z.hp <= 0) splat(g, z); }
 
 function hitThing(g, s) {                                                      // what does this shot hit first?
   const near = (o, r = o.r) => Math.abs(o.x - s.x) < r + 0.14 && o.d < s.d + 0.35 && o.d > s.d - s.move - 0.35;
@@ -101,7 +101,7 @@ function hitThing(g, s) {                                                      /
     const need = Math.max(5 * tough(g.wave), dmgNow(g) * 0.4);                   // about two and a half a second, at most
     while (best.dents >= need) { best.dents -= need; if (best.op === '-') { if (--best.v <= 0) { best.op = '+'; best.v = 1; say(g, 'flip', { x: best.x, d: best.d }); } } else if (best.v < best.top) best.v++; else best.dents = 0; }
   }
-  if (kind === 'boss') { best.hp -= dmg * tired(best); best.flash = 0.08; if (best.hp <= 0) beatBoss(g); }
+  if (kind === 'boss') { best.hp -= dmg * tired(best); say(g, 'hit', { x: s.x, d: best.d, dmg: dmg * tired(best), boss: true }); best.flash = 0.08; if (best.hp <= 0) beatBoss(g); }
   return true;
 }
 /** Nobody likes an endless boss fight, so after a while he runs out of puff and every blast hurts more. */
